@@ -1,4 +1,10 @@
-# transformer-systems
+# transformers-systems
+
+**Transformer Systems Engineering** — a code-first companion to the transformer stack: attention
+and KV-cache mechanics, training and inference systems, quantization, serving, and the
+engineering trade-offs between them. **32 authored chapters** live in
+`src/content/chapters/` (runnable labs in the sibling repo
+[transformers-systems-lab](https://github.com/brandon-behring/transformers-systems-lab)).
 
 Built with [`@brandon_m_behring/book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro) (research-portfolio profile, v5.2.0).
 
@@ -12,7 +18,7 @@ npm run pdf    # build + preview + render dist-pdf/book.pdf
 
 ## Authoring
 
-Chapters live under `src/content/chapters/*.mdx`. The starter `week01-hello-world.mdx` shows the frontmatter shape and basic component usage.
+Chapters live under `src/content/chapters/*.mdx`.
 
 Available components are documented in the toolkit's [PACKAGE_DESIGN.md §10](https://github.com/brandon-behring/book-scaffold-astro/blob/v5.2.0/PACKAGE_DESIGN.md#10-mdx-import-patterns).
 
