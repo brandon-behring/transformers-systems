@@ -17,5 +17,7 @@ export default await defineBookConfig({
   base: '/transformers-systems/',
   // This scaffold owns src/pages/index.astro, so disable the package landing
   // route explicitly. Astro plans to make duplicate static routes a hard error.
-  routes: { landing: false },
+  // A consumer src/pages/print.astro provides the book PDF route (strips the
+  // sidebar, adds the title page + TOC), so disable the package print route too.
+  routes: { landing: false, print: false },
 });

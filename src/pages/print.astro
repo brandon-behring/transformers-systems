@@ -1,0 +1,56 @@
+---
+import Base from '@brandon_m_behring/book-scaffold-astro/layouts/Base.astro';
+import ChapterHeader from '@brandon_m_behring/book-scaffold-astro/components/ChapterHeader.astro';
+import { getCollection, render } from 'astro:content';
+import mdxComponents from 'virtual:book-scaffold/mdx-components';
+import PrintChapter from '../components/PrintChapter.astro';
+import '../styles/print.css';
+
+const chapters = await getCollection('chapters', (entry) => !entry.data.draft);
+chapters.sort(
+  (a, b) =>
+    Number(a.data.part) - Number(b.data.part) ||
+    Number(a.data.chapter) - Number(b.data.chapter),
+);
+
+const renderedChapters = await Promise.all(
+  chapters.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+---
+
+<Base
+  title="Transformer Systems Engineering — Print Edition"
+  description="The full code-first systems guide, rendered as one paginated document."
+  showSidebar={false}
+>
+  <div class="prose print-edition" data-print-chapter-count={renderedChapters.length}>
+    <section class="print-frontmatter print-title-page">
+      <h1>Transformer Systems Engineering</h1>
+      <p class="print-title-author">Brandon Behring</p>
+      <p class="print-title-edition">Print Edition · a code-first companion to Transformer Mathematics</p>
+    </section>
+
+    <nav class="print-frontmatter print-toc" aria-labelledby="print-toc-heading">
+      <h1 id="print-toc-heading">Contents</h1>
+      <ol class="print-toc-list">
+        {renderedChapters.map(({ entry }) => (
+          <li class="print-toc-entry">
+            <a href={`#chapter-${String(entry.data.chapter).padStart(2, '0')}`}>
+              <span class="print-toc-label">
+                <span class="print-toc-num">{entry.data.chapter}</span>
+                <span class="print-toc-title">{entry.data.title}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    {renderedChapters.map(({ entry, Content }) => (
+      <PrintChapter prefix={`chapter-${String(entry.data.chapter).padStart(2, '0')}`}>
+        <ChapterHeader data={entry.data} />
+        <Content components={mdxComponents} />
+      </PrintChapter>
+    ))}
+  </div>
+</Base>
